@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cines | Cine PlazaVea</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+    /* Título */
+.titulo-seccion {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+    color: #0f1292;
+}
+
+/* GRID DE CINES */
+.cines-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 20px 30px;
+}
+
+/* Tarjeta */
+.cine-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover */
+.cine-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* Imagen del cine */
+.cine-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Información */
+.cine-info {
+    padding: 15px;
+}
+
+.cine-info h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #0f1292;
+}
+
+.cine-info p {
+    margin-top: 5px;
+    color: #444;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .cine-img {
+        height: 150px;
+    }
+}
+
+</style>
+
+<body>
+
+<header class="header">
+    <img src="logo.png" class="logo" alt="Logo">
+    <nav class="header-menu">
+        <a href="index.html">Inicio</a>
+        <a href="peli.html">Películas</a>
+        <a href="cines.html" class="active">Cines</a>
+        <a href="chocolateria.html">Chocolatería</a>
+        <a href="corporativo.html">Corporativo</a>
+    </nav>
+</header>
+
+<h2 class="titulo-seccion">Nuestros Cines</h2>
+
+<div class="cines-grid">
+
+    <div class="cine-card">
+        <img src="movi.png" class="cine-img">
+        <div class="cine-info">
+            <h3>San Borja</h3>
+            <p>Av. San Borja Sur 123 - San Borja</p>
+        </div>
+    </div>
+
+    <div class="cine-card">
+        <img src="movi.png" class="cine-img">
+        <div class="cine-info">
+            <h3>Miraflores</h3>
+            <p>Av. Larco 455 - Miraflores</p>
+        </div>
+    </div>
+
+    <div class="cine-card">
+        <img src="movi.png" class="cine-img">
+        <div class="cine-info">
+            <h3>Comas</h3>
+            <p>Av. Universitaria 789 - Comas</p>
+        </div>
+    </div>
+
+    <div class="cine-card">
+        <img src="movi.png" class="cine-img">
+        <div class="cine-info">
+            <h3>Chincha</h3>
+            <p>Prolongación Benavides 1224, Grocio Prado. Chincha Mega Plaza</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

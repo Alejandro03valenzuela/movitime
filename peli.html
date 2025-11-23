@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Películas | Cine PlazaVea</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* Título de sección */
+.titulo-seccion {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+    color: #0f1292;
+}
+
+/* GRID DE PELÍCULAS */
+.peliculas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 25px;
+    padding: 20px 30px;
+}
+
+/* Tarjeta */
+.pelicula-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+/* Efecto hover */
+.pelicula-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+/* Imagen */
+.poster {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .poster {
+        height: 240px;
+    }
+}
+
+
+    </style>
+
+</head>
+<body>
+
+<header class="header">
+    <img src="logo.png" class="logo" alt="Logo">
+    <nav class="header-menu">
+        <a href="index.html">Inicio</a>
+        <a href="peli.html" class="active">Películas</a>
+        <a href="cines.html">Cines</a>
+        <a href="chocolateria.html">Chocolatería</a>
+        <a href="corporativo.html">Corporativo</a>
+    </nav>
+</header>
+
+<h2 class="titulo-seccion">Películas</h2>
+
+<div class="peliculas-grid">
+    <div class="pelicula-card">
+        <img src="peli.png" class="poster">
+    </div>
+
+    <div class="pelicula-card">
+        <img src="peli2.png" class="poster">
+    </div>
+
+    <div class="pelicula-card">
+        <img src="peli4.png" class="poster">
+    </div>
+
+    <div class="pelicula-card">
+        <img src="peli3.png" class="poster">
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* =====================
+       ESTILO BASE
+===================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fafafa;
+}
+
+/* =====================
+        HEADER
+===================== */
+.header {
+    background: #0f1292;
+    color: white;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    height: 60px;
+    object-fit: contain;
+    filter: none; /* Sin sombra */
+}
+
+/* NAV MENU DESKTOP */
+.header-menu {
+    display: flex;
+    gap: 25px;
+}
+
+.header-menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: 0.25s ease;
+}
+
+.header-menu a:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-2px);
+}
+
+.header-menu .active {
+    background: rgba(0,0,0,0.25);
+}
+
+/* =====================
+   MENÚ HAMBURGUESA
+===================== */
+.menu-btn {
+    display: none;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+/* MENU MOBILE OCULTO */
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: #0f1292;
+    text-align: center;
+    width: 100%;
+}
+
+.mobile-menu a {
+    padding: 12px 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+/* =====================
+      RESPONSIVE
+===================== */
+
+/* TABLET */
+@media (max-width: 900px) {
+    .header-menu {
+        gap: 15px;
+    }
+
+    .logo {
+        height: 55px;
+    }
+}
+
+/* CELULAR */
+@media (max-width: 700px) {
+    /* Ocultar menú desktop */
+    .header-menu {
+        display: none;
+    }
+
+    /* Mostrar botón hamburguesa */
+    .menu-btn {
+        display: block;
+    }
+
+    .mobile-menu {
+        display: none; /* Se activa con JS */
+    }
+}
+
+/* CELULAR PEQUEÑO */
+@media (max-width: 450px) {
+    .logo {
+        height: 48px;
+    }
+
+    .mobile-menu a {
+        font-size: 16px;
+    }
+}

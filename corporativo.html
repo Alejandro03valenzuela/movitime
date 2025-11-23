@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporativo | Cine PlazaVea</title>
+    <link rel="stylesheet" href="style.css">
+
+<style>
+/* Títulos */
+.titulo-seccion {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 20px 40px;
+    color: #0a0a0a;
+}
+
+.subtitulo {
+    margin: -10px 40px 20px;
+    color: #555;
+    font-size: 18px;
+}
+
+/* Grid */
+.corporativo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px 40px 60px;
+}
+
+/* Card */
+.corporativo-card {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: 0.2s;
+}
+
+.corporativo-card:hover {
+    transform: translateY(-3px);
+}
+
+.corporativo-card img {
+    width: 100%;
+    height: 190px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.corporativo-card h3 {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.corporativo-card p {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #444;
+    line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .titulo-seccion {
+        font-size: 26px;
+    }
+    .subtitulo {
+        font-size: 16px;
+    }
+    .corporativo-card img {
+        height: 160px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <img src="logo.png" class="logo" alt="Logo">
+    <nav class="header-menu">
+        <a href="index.html">Inicio</a>
+        <a href="peli.html">Películas</a>
+        <a href="cines.html">Cines</a>
+        <a href="chocolateria.html">Chocolatería</a>
+        <a href="corporativo.html" class="active">Corporativo</a>
+    </nav>
+</header>
+
+<h2 class="titulo-seccion">Ventas Corporativas</h2>
+<p class="subtitulo">Conoce nuestros productos</p>
+
+<div class="corporativo-grid">
+
+    <!-- CARD 1 -->
+    <div class="corporativo-card">
+        <img src="v1.png" alt="">
+        <h3>Funciones privadas</h3>
+        <p>
+            Celebra tu cumpleaños, sorprende a tus colaboradores o vive una experiencia exclusiva dentro del cine.
+        </p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="corporativo-card">
+        <img src="v2.png" alt="">
+        <h3>Alquiler de salas para eventos</h3>
+        <p>
+            Ofrecemos salas para conferencias, seminarios, lanzamientos, capacitaciones y actividades empresariales.
+        </p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="corporativo-card">
+        <img src="v3.png" alt="">
+        <h3>Publicidad</h3>
+        <p>
+            Publicidad en pantalla, lobbies, activaciones, degustaciones, banners y módulos para tu marca.
+        </p>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="corporativo-card">
+        <img src="v4.png" alt="">
+        <h3>Entradas y combos corporativos</h3>
+        <p>
+            Perfectos para fortalecer relaciones entre colaboradores, premiaciones o incentivos laborales.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

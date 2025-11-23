@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cine PlazaVea</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #fafafa;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(90deg, #0f1292, #0f1292);
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .header-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .header-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            transition: 0.25s ease;
+        }
+
+        .header-menu a:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-2px);
+        }
+
+        .header-menu .active {
+            background: rgba(0,0,0,0.25);
+        }
+
+        /* SLIDER */
+        .slider {
+            width: 100%;
+            max-height: 330px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 1.2s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+        }
+
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 10px 13px;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .prev:hover, .next:hover {
+            background: white;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        .dots {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background: #ccc;
+            display: inline-block;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .active-dot {
+            background: #0f1292;
+            transform: scale(1.2);
+        }
+
+        /* ⭐ TABS */
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin: 25px 20px 5px;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            font-size: 16px;
+            border-radius: 25px;
+            border: 2px solid #0f1292;
+            cursor: pointer;
+            background: white;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .tab-btn.active {
+            background: #0f1292;
+            color: white;
+        }
+
+        /* Películas – SOLO IMAGEN */
+        .peliculas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .pelicula-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+            overflow: hidden;
+            position: relative;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .pelicula-card:hover {
+            transform: scale(1.03);
+        }
+
+        .pelicula-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <img src="logo.png" class="logo" alt="Logo">
+
+    <nav class="header-menu">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="peli.html">Películas</a>
+        <a href="cines.html">Cines</a>
+        <a href="chocolateria.html">Chocolatería</a>
+        <a href="corporativo.html">Corporativo</a>
+    </nav>
+</header>
+
+<!-- SLIDER -->
+<div class="slider">
+    <div class="slides">
+        <div class="slide"><img src="ban.png"></div>
+        <div class="slide"><img src="ban2.png"></div>
+        <div class="slide"><img src="ban3.png"></div>
+    </div>
+
+    <button class="prev" onclick="moverSlide(-1)">❮</button>
+    <button class="next" onclick="moverSlide(1)">❯</button>
+
+    <div class="dots">
+        <span class="dot" onclick="irSlide(0)"></span>
+        <span class="dot" onclick="irSlide(1)"></span>
+        <span class="dot" onclick="irSlide(2)"></span>
+    </div>
+</div>
+
+<!-- ⭐ TABS -->
+<div class="tabs">
+    <button class="tab-btn active" onclick="cambiarTab('cartelera', this)">En cartelera</button>
+    <button class="tab-btn" onclick="cambiarTab('proximamente', this)">Próximamente</button>
+</div>
+
+<div id="peliculas" class="peliculas-grid"></div>
+
+<script>
+/* SLIDER */
+let slideIndex = 0;
+const slides = document.querySelector(".slides");
+const dots = document.querySelectorAll(".dot");
+const totalSlides = document.querySelectorAll(".slide").length;
+
+function mostrarSlide(n) {
+    slideIndex = (n + totalSlides) % totalSlides;
+    slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+    dots.forEach(d => d.classList.remove("active-dot"));
+    dots[slideIndex].classList.add("active-dot");
+}
+function moverSlide(n) { mostrarSlide(slideIndex + n); }
+function irSlide(n) { mostrarSlide(n); }
+setInterval(() => moverSlide(1), 4500);
+mostrarSlide(0);
+
+/* LISTA SIN TÍTULOS NI PREVENTAS */
+const cartelera = [
+    { img: "peli.png" },
+    { img: "peli2.png" },
+    { img: "peli3.png" },
+    { img: "peli4.png" },
+];
+
+const proximamente = [
+    { img: "pre.png" },
+    { img: "pre3.png" },
+    { img: "pre4.png" },
+    { img: "pre5.png" }
+];
+
+/* Render */
+function renderPeliculas(lista) {
+    const cont = document.getElementById("peliculas");
+    cont.innerHTML = "";
+
+    lista.forEach(p => {
+        cont.innerHTML += `
+            <div class="pelicula-card">
+                <img src="${p.img}">
+            </div>
+        `;
+    });
+}
+
+/* Cambiar pestaña */
+function cambiarTab(tipo, boton) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    boton.classList.add("active");
+
+    if (tipo === "cartelera") renderPeliculas(cartelera);
+    else renderPeliculas(proximamente);
+}
+
+/* Cargar por defecto */
+renderPeliculas(cartelera);
+</script>
+
+</body>
+</html>
